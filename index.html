@@ -1032,7 +1032,7 @@
     <div class="holiday-calendar-header">
         <div>
             <h2 id="holiday-calendar-title">Holiday Calendar</h2>
-            <p>2026 holidays highlighted · 2027 calendar dates only</p>
+            <p>2026 and 2027 holidays highlighted</p>
         </div>
         <button type="button" class="calendar-close-button" onclick="closeHolidayCalendar()">Close</button>
     </div>
@@ -1051,6 +1051,11 @@
             '2026-05-18': 'Victoria Day', '2026-07-01': 'Canada Day', '2026-10-12': 'Thanksgiving Day',
             '2026-11-05': 'Diwali', '2026-11-06': 'Diwali', '2026-12-25': 'Christmas Day'
         },
+        2027: {
+            '2027-01-01': 'New Year Day', '2027-02-15': 'Family Day', '2027-03-26': 'Good Friday',
+            '2027-05-24': 'Victoria Day', '2027-07-01': 'Canada Day', '2027-10-11': 'Thanksgiving Day',
+            '2027-10-29': 'Diwali', '2027-10-30': 'Diwali', '2027-12-25': 'Christmas Day'
+        }
     };
     const calendarMonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const calendarDayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -1094,7 +1099,6 @@
     const TEAM_BIRTHDAYS = [
         { name: 'Sahil Thakur', month: 2, day: 12 },
         { name: 'Vishesh Walia', month: 12, day: 23 },
-        { name: 'Omkar Pal', month: 9, day: 17 },
         { name: 'Narinder Singh', month: 5, day: 17 },
         { name: 'Mayank Bhatia', month: 9, day: 25 }
     ];
@@ -1104,7 +1108,6 @@
         "Sahil Thakur": "sahil@calgarytaxconsulting.com",
         "Vishesh Walia": "vishesh@calgarytaxconsulting.com",
         "Mukesh Dogra": "mukesh@calgarytaxconsulting.com",
-        "Omkar Pal": "omkar@calgarytaxconsulting.com",
         
     };
 
@@ -1113,7 +1116,6 @@
         "sahil@calgarytaxconsulting.com": { staffName: "Sahil Thakur", role: "staff" },
         "vishesh@calgarytaxconsulting.com": { staffName: "Vishesh Walia", role: "staff" },
         "mukesh@calgarytaxconsulting.com": { staffName: "Mukesh Dogra", role: "staff" },
-        "omkar@calgarytaxconsulting.com": { staffName: "Omkar Pal", role: "staff" }
     };
 
     const EMAILJS_SERVICE_ID = "service_kfiehhp";
@@ -1695,7 +1697,6 @@ const visibleSerialNumber = Number(pageStartIndex) + Number(visibleOffset) + 1;
                                 <option value="Vishesh Walia" ${rowData.bookkeeper === 'Vishesh Walia' ? 'selected' : ''}>Vishesh Walia</option>
                                 <option value="Sahil Thakur" ${rowData.bookkeeper === 'Sahil Thakur' ? 'selected' : ''}>Sahil Thakur</option>
                                 <option value="Mukesh Dogra" ${rowData.bookkeeper === 'Mukesh Dogra' ? 'selected' : ''}>Mukesh Dogra</option>
-                                <option value="Omkar Pal" ${rowData.bookkeeper === 'Omkar Pal' ? 'selected' : ''}>Omkar Pal</option>
                             </select>
                         </td>
                         <td>
@@ -1722,7 +1723,6 @@ const visibleSerialNumber = Number(pageStartIndex) + Number(visibleOffset) + 1;
                                 <option value="Sahil Thakur" ${rowData.allocTo === 'Sahil Thakur' ? 'selected' : ''}>Sahil Thakur</option>
                                 <option value="Vishesh Walia" ${rowData.allocTo === 'Vishesh Walia' ? 'selected' : ''}>Vishesh Walia</option>
                                 <option value="Mukesh Dogra" ${rowData.allocTo === 'Mukesh Dogra' ? 'selected' : ''}>Mukesh Dogra</option>
-                                <option value="Omkar Pal" ${rowData.allocTo === 'Omkar Pal' ? 'selected' : ''}>Omkar Pal</option>
                             </select>
                         </td>
                         <td>
@@ -2262,8 +2262,10 @@ const visibleSerialNumber = Number(pageStartIndex) + Number(visibleOffset) + 1;
     }
 function updateClock() {
     const now = new Date();
-    // Formats time as HH:MM:SS
-    const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const timeString = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Edmonton',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+    }).format(now);
     document.getElementById('live-clock').textContent = timeString;
 }
 
